@@ -1,0 +1,1 @@
+import {globe,icons} from './scene.js';import {places} from './places.js';window.B={globe,icons,places};
