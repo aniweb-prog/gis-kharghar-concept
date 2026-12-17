@@ -37,4 +37,4 @@ $$('.shelf').forEach(s=>{$$('li',s).forEach((l,i)=>{l.style.setProperty('--i',i)
 // banyan grows with the scroll
 const tw=$('#tree'),tc=$('canvas',tw),tx=tc.getContext('2d'),li=$$('li',tw),sh=[];let lastF=-1;
 const tree=()=>{const p=still?1:prog(tw),f=Math.round(Math.min(1,p/.9)*47),s=sh[f/12|0],z=fit(tc,1100);if(s&&(f!==lastF||tc._z!==z)){lastF=f;tc._z=z;const k=f%12;tx.clearRect(0,0,z,z);tx.drawImage(s,k%4*640,(k/4|0)*640,640,640,0,0,z,z);}const a=p<.2?0:p<.44?1:p<.74?2:3;li.forEach((l,i)=>l.classList.toggle('on',i===a));};
-seen(tw,()=>[0,1,2,3].forEach(n=>img(`img/s/grow${n}.webp`).then(i=>{sh[n]=i;lastF=-1;tree();})),{rootMargin:'1500px'});onScroll(tree);
+[3,0,1,2].forEach(n=>img(`img/s/grow${n}.webp`).then(i=>{sh[n]=i;lastF=-1;tree();}));onScroll(tree);
